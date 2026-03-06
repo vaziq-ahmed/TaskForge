@@ -175,6 +175,19 @@ taskforge
 ├── README.md
 └── .gitignore
 
+---
+
+SCREENSHOTS
+
+<img width="448" height="336" alt="image" src="https://github.com/user-attachments/assets/a66c7ae3-cfa4-4ee6-b582-a502f0c93efe" />
+
+<img width="897" height="444" alt="image" src="https://github.com/user-attachments/assets/9760c792-beb4-450b-966e-e75ce15c7b0f" />
+
+<img width="910" height="440" alt="image" src="https://github.com/user-attachments/assets/abe6052d-df99-41df-be83-cc1ca86b2976" />
+
+<img width="907" height="472" alt="image" src="https://github.com/user-attachments/assets/5e44589c-1447-4b3f-9641-ea6576a219a6" />
+
+<img width="889" height="494" alt="image" src="https://github.com/user-attachments/assets/5d848e8e-c69d-40c2-bf71-a5a8a7e85687" />
 
 ---
 
