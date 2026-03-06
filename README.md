@@ -1,74 +1,251 @@
-# SmartTask
+# TaskForge 🚀
+### Smart Task & Project Management Web Application
 
-SmartTask is a modern, full-stack productivity web application that provides seamless project management, real-time Kanban boards, and productivity analytics. 
+TaskForge is a full-stack productivity web application designed to help individuals and teams efficiently manage tasks, organize projects, and track productivity. The platform provides a modern task management workflow with authentication, real-time updates, drag-and-drop task organization, and analytics.
 
-## Tech Stack
-* **Frontend:** React, TypeScript, Vite, Tailwind CSS, ShadCN UI, Zustand, dnd-kit, Recharts, Socket.IO Client.
-* **Backend:** Python, Flask, SQLAlchemy, Flask-JWT-Extended, Flask-SocketIO.
-* **Database:** SQLite (Default for development) / MySQL (Production equivalent planned).
-
-## Features
-1. **Authentication:** Secure JWT-based Login and Registration.
-2. **Dashboard:** Unified overview of recent tasks, project progress, and productivity statistics.
-3. **Projects:** Manage multiple workspaces and track progress visually.
-4. **Kanban Board:** Drag-and-drop task management powered by `dnd-kit`.
-5. **Real-time Collaboration:** Task states sync instantly across different browser sessions using `Socket.IO`.
-6. **Analytics:** Visual charts for task completion and productivity streaks using `Recharts`.
-7. **Modern UI:** Responsive, accessible, and stunning design styled with `TailwindCSS` and `Lucide React` icons.
+This project demonstrates modern full-stack development using **React, TypeScript, Flask, and SQL-based database management**.
 
 ---
 
-## Local Development Setup
+# 📌 Features
 
-### 1. Backend Setup
+## 🔐 Authentication System
+- Secure user registration and login
+- JWT-based authentication
+- Protected routes for authenticated users
+- Persistent login sessions
 
-Open a terminal and navigate to the backend directory:
+---
+
+## 📁 Project Management
+- Create and manage multiple projects
+- Organize tasks within specific projects
+- Edit or delete projects
+- Structured workspace for better productivity
+
+---
+
+## ✅ Task Management
+- Create tasks with titles and descriptions
+- Edit and update task information
+- Delete completed or unnecessary tasks
+- Assign tasks to projects
+- Track task progress and completion status
+
+---
+
+## 📌 Subtasks
+- Break large tasks into smaller subtasks
+- Track progress of subtasks individually
+- Improve task organization and workflow management
+
+---
+
+## 📋 Kanban Board
+Interactive drag-and-drop task management using a Kanban board.
+
+Columns include:
+- **To Do**
+- **In Progress**
+- **Completed**
+
+Features:
+- Drag and drop tasks between columns
+- Real-time task state updates
+- Visual workflow management
+
+---
+
+## 📊 Productivity Analytics
+A dashboard providing insights into productivity.
+
+Includes:
+- Task completion statistics
+- Productivity charts
+- Performance insights
+- Weekly task progress visualization
+
+---
+
+## 🔔 Notification System
+- User notifications for task updates
+- Toast notifications for actions such as:
+  - Task created
+  - Task updated
+  - Task deleted
+
+---
+
+## ⚡ Real-Time Updates
+Real-time communication between frontend and backend using WebSockets.
+
+Enables:
+- Instant updates to tasks
+- Collaborative-ready architecture
+- Future support for team collaboration
+
+---
+
+# 🏗 System Architecture
+Frontend (React + TypeScript)
+|
+| HTTP Requests (Axios)
+|
+Backend API (Flask)
+|
+| ORM Layer
+|
+Database (SQLite / SQL Database)
+
+
+---
+
+# 🧰 Technology Stack
+
+## Frontend
+
+| Technology | Purpose |
+|------------|--------|
+| React 18 | User Interface |
+| TypeScript | Type safety and maintainability |
+| Vite | Fast development build tool |
+| Tailwind CSS | Modern UI styling |
+| React Router | Application routing |
+| Zustand | Global state management |
+| Axios | API communication |
+| Recharts | Data visualization |
+| @dnd-kit | Drag and drop functionality |
+| Lucide React | Icon library |
+| React Toastify | Notification system |
+
+---
+
+## Backend
+
+| Technology | Purpose |
+|------------|--------|
+| Python 3 | Backend programming language |
+| Flask | Web application framework |
+| Flask-SQLAlchemy | ORM for database management |
+| Flask-JWT-Extended | Secure authentication |
+| Flask-SocketIO | Real-time communication |
+| Flask-CORS | Cross-origin resource sharing |
+
+---
+
+## Database
+
+| Technology | Purpose |
+|------------|--------|
+| SQLite | Lightweight database for development |
+
+The database stores:
+
+- Users
+- Projects
+- Tasks
+- Subtasks
+- Notifications
+
+---
+
+# 📂 Project Structure
+taskforge
+│
+├── backend
+│ ├── app.py
+│ ├── config.py
+│ ├── models
+│ ├── routes
+│ ├── services
+│ └── requirements.txt
+│
+├── frontend
+│ ├── src
+│ │ ├── components
+│ │ ├── pages
+│ │ ├── store
+│ │ ├── services
+│ │ ├── hooks
+│ │ └── utils
+│ │
+│ ├── package.json
+│ └── vite.config.ts
+│
+├── README.md
+└── .gitignore
+
+
+---
+
+# ⚙️ Installation & Setup Guide
+
+## 1️⃣ Clone the Repository
+
 ```bash
+git clone https://github.com/vaziq-ahmed/TaskForge.git
+cd taskforge
+
 cd backend
-```
 
-Create a virtual environment:
-```bash
 python -m venv venv
-```
 
-Activate the virtual environment:
-* Windows: `.\\venv\\Scripts\\activate`
-* macOS/Linux: `source venv/bin/activate`
+venv\Scripts\activate
 
-Install dependencies:
-```bash
 pip install -r requirements.txt
-```
-*(If requirements.txt does not exist, install manually: `pip install Flask SQLAlchemy Flask-JWT-Extended Flask-SocketIO Flask-Mail python-dotenv cryptography pymysql`)*
 
-Run the Flask server:
-```bash
-python run.py
-```
-*The backend runs on `http://localhost:5000`*
+python app.py
 
-### 2. Frontend Setup
+Backend will start at:
+http://localhost:5000
 
-Open a new terminal and navigate to the frontend directory:
-```bash
+## Frontend Setup
+
 cd frontend
-```
 
-Install NPM packages:
-```bash
 npm install
-```
 
-Start the Vite development server:
-```bash
 npm run dev
-```
-*The frontend runs on `http://localhost:3000`*
 
----
+Frontend will start at:
+http://localhost:3000
 
-## Next Steps / Production Readiness
-- **Database:** Migrate the `sqlite:///smarttask.db` inside `backend/config/settings.py` to a production MySQL URI.
-- **Environment Variables:** Extract JWT secrets and Database URIs into a `.env` file for security.
-- **WebSockets:** Use a message queue (like Redis or RabbitMQ) in production when scaling Socket.IO across multiple workers.
+🔗 Connecting Frontend and Backend
+
+The frontend communicates with the backend using Axios API calls.
+
+Ensure backend is running before starting the frontend.
+
+📊 Example Workflow
+
+User registers or logs in
+
+User creates a project
+
+User adds tasks within the project
+
+Tasks are organized using Kanban board
+
+User tracks productivity through analytics dashboard
+
+🚀 Future Improvements
+
+Possible enhancements include:
+
+Team collaboration
+
+Task assignment to multiple users
+
+Calendar integration
+
+AI task suggestions
+
+Email notifications
+
+Mobile responsive improvements
+
+Deployment to cloud infrastructure
+
+👨‍💻 Author
+
+Vaziq Ahmed
