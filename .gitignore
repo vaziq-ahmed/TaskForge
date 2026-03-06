@@ -15,10 +15,8 @@ pnpm-debug.log*
 
 # Environment variables
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 # ===============================
 # Python / Flask
@@ -26,25 +24,42 @@ pnpm-debug.log*
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
+*.pyd
 
 # Virtual environments
 venv/
 env/
 ENV/
+.venv/
 
 # Flask instance folder
 instance/
 
-# Flask cache
-*.pyo
-*.pyd
+# ===============================
+# Python build files
+# ===============================
+build/
+develop-eggs/
+dist/
+downloads/
+.eggs/
+*.egg-info/
+*.egg
 
 # ===============================
 # Database
 # ===============================
 *.db
-*.sqlite3
 *.sqlite
+*.sqlite3
+
+# ===============================
+# Testing / Coverage
+# ===============================
+.coverage
+htmlcov/
+.pytest_cache/
 
 # ===============================
 # OS Files
@@ -62,13 +77,6 @@ desktop.ini
 *.sublime-workspace
 
 # ===============================
-# Testing / Coverage
-# ===============================
-.coverage
-htmlcov/
-.pytest_cache/
-
-# ===============================
 # Temporary files
 # ===============================
 *.log
@@ -76,13 +84,6 @@ htmlcov/
 *.temp
 *.swp
 *.swo
-
-# ===============================
-# Build artifacts
-# ===============================
-*.egg-info/
-.eggs/
-*.egg
 
 # ===============================
 # TypeScript
